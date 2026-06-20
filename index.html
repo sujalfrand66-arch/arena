@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+2<html lang="en">
+3<head>
+4  <meta charset="UTF-8" />
+5  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+6  <title>Tex Advocate — Legal Portfolio</title>
+7  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+8  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+9  <style>
+10    :root {
+11      --black: #050505;
+12      --ink: #111111;
+13      --soft-black: #1c1c1c;
+14      --white: #ffffff;
+15      --muted: #6d6d6d;
+16      --light: #f5f5f5;
+17      --line: #e7e7e7;
+18      --cream: #f1eee8;
+19      --accent: #d92d20;
+20      --radius: 28px;
+21      --shadow: 0 24px 80px rgba(0, 0, 0, 0.14);
+22    }
+23
+24    * {
+25      box-sizing: border-box;
+26      margin: 0;
+27      padding: 0;
+28    }
+29
+30    html {
+31      scroll-behavior: smooth;
+32    }
+33
+34    body {
+35      font-family: Arial, Helvetica, sans-serif;
+36      background: var(--white);
+37      color: var(--black);
+38      overflow-x: hidden;
+39    }
+40
+41    a {
+42      color: inherit;
+43      text-decoration: none;
+44    }
+45
+46    button,
+47    input,
+48    textarea {
+49      font: inherit;
+50    }
+51
+52    img {
+53      max-width: 100%;
+54      display: block;
+55    }
+56
+57    .container {
+58      width: min(1440px, calc(100% - 40px));
+59      margin: 0 auto;
+60    }
+61
+62    .topbar {
+63      position: sticky;
+64      top: 0;
+65      z-index: 50;
+66      background: rgba(255, 255, 255, 0.9);
+67      backdrop-filter: blur(18px);
+68      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+69    }
+70
+71    .nav {
+72      height: 76px;
+73      display: flex;
+74      align-items: center;
+75      justify-content: space-between;
+76      gap: 24px;
+77    }
+78
+79    .brand {
+80      display: flex;
+81      align-items: center;
+82      gap: 12px;
+83      font-weight: 950;
+84      letter-spacing: -0.06em;
+85      text-transform: uppercase;
+86      font-size: 25px;
+87      line-height: 1;
+88    }
+89
+90    .brand-mark {
+91      width: 46px;
+92      height: 46px;
+93      border-radius: 50%;
+94      background: var(--black);
+95      color: var(--white);
+96      display: grid;
+97      place-items: center;
+98      font-weight: 950;
+99      letter-spacing: -0.08em;
+100    }
+101
+102    .nav-links {
+103      display: flex;
+104      align-items: center;
+105      gap: 32px;
+106      font-weight: 800;
+107      font-size: 14px;
+108      letter-spacing: -0.02em;
+109    }
+110
+111    .nav-links a {
+112      position: relative;
+113      padding: 6px 0;
+114    }
+115
+116    .nav-links a::after {
+117      content: "";
+118      position: absolute;
+119      left: 0;
+120      bottom: 0;
+121      height: 2px;
+122      width: 0;
+123      background: var(--black);
+124      transition: width 0.25s ease;
+125    }
+126
+127    .nav-links a:hover::after {
+128      width: 100%;
+129    }
+130
+131    .nav-actions {
+132      display: flex;
+133      align-items: center;
+134      gap: 10px;
+135    }
+136
+137    .icon-btn {
+138      width: 44px;
+139      height: 44px;
+140      border: 0;
+141      border-radius: 50%;
+142      background: var(--light);
+143      color: var(--black);
+144      display: grid;
+145      place-items: center;
+146      cursor: pointer;
+147      transition: transform 0.2s ease, background 0.2s ease;
+148    }
+149
+150    .icon-btn:hover {
+151      transform: translateY(-2px);
+152      background: #ececec;
+153    }
+154
+155    .menu-btn {
+156      display: none;
+157    }
+158
+159    .pill {
+160      border: 0;
+161      border-radius: 999px;
+162      padding: 14px 22px;
+163      font-weight: 900;
+164      letter-spacing: -0.02em;
+165      cursor: pointer;
+166      display: inline-flex;
+167      align-items: center;
+168      justify-content: center;
+169      gap: 10px;
+170      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+171    }
+172
+173    .pill:hover {
+174      transform: translateY(-2px);
+175    }
+176
+177    .pill-dark {
+178      background: var(--black);
+179      color: var(--white);
+180    }
+181
+182    .pill-dark:hover {
+183      background: #333;
+184    }
+185
+186    .pill-light {
+187      background: var(--white);
+188      color: var(--black);
+189    }
+190
+191    .pill-outline {
+192      background: transparent;
+193      border: 1px solid rgba(255, 255, 255, 0.45);
+194      color: var(--white);
+195    }
+196
+197    .mobile-panel {
+198      display: none;
+199      padding: 0 20px 24px;
+200      background: var(--white);
+201      border-bottom: 1px solid var(--line);
+202    }
+203
+204    .mobile-panel.active {
+205      display: block;
+206    }
+207
+208    .mobile-panel a {
+209      display: block;
+210      padding: 18px 0;
+211      border-bottom: 1px solid var(--line);
+212      font-weight: 950;
+213      font-size: 28px;
+214      letter-spacing: -0.06em;
+215      text-transform: uppercase;
+216    }
+217
+218    .hero {
+219      padding: 42px 0 22px;
+220    }
+221
+222    .hero-kicker {
+223      display: flex;
+224      align-items: center;
+225      justify-content: center;
+226      gap: 10px;
+227      color: var(--muted);
+228      font-weight: 800;
+229      font-size: 14px;
+230      letter-spacing: 0.08em;
+231      text-transform: uppercase;
+232      margin-bottom: 18px;
+233    }
+234
+235    .hero-kicker span {
+236      width: 7px;
+237      height: 7px;
+238      border-radius: 50%;
+239      background: var(--accent);
+240    }
+241
+242    .hero-title {
+243      max-width: 1220px;
+244      margin: 0 auto;
+245      text-align: center;
+246      font-size: clamp(62px, 12vw, 180px);
+247      line-height: 0.82;
+248      letter-spacing: -0.095em;
+249      text-transform: uppercase;
+250      font-weight: 950;
+251    }
+252
+253    .hero-title .tight {
+254      letter-spacing: -0.115em;
+255    }
+256
+257    .hero-copy {
+258      max-width: 720px;
+259      margin: 28px auto 30px;
+260      text-align: center;
+261      color: #333;
+262      font-size: clamp(17px, 2vw, 22px);
+263      line-height: 1.35;
+264      font-weight: 700;
+265      letter-spacing: -0.04em;
+266    }
+267
+268    .hero-ctas {
+269      display: flex;
+270      justify-content: center;
+271      gap: 12px;
+272      flex-wrap: wrap;
+273      margin-bottom: 34px;
+274    }
+275
+276    .hero-stage {
+277      position: relative;
+278      min-height: 610px;
+279      border-radius: 42px;
+280      overflow: hidden;
+281      background:
+282        linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.48)),
+283        url("https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1800&q=85") center/cover;
+284      box-shadow: var(--shadow);
+285      isolation: isolate;
+286    }
+287
+288    .stage-caption {
+289      position: absolute;
+290      left: clamp(22px, 4vw, 58px);
+291      right: clamp(22px, 4vw, 58px);
+292      bottom: clamp(22px, 4vw, 54px);
+293      color: var(--white);
+294      display: grid;
+295      grid-template-columns: 1fr auto;
+296      align-items: end;
+297      gap: 28px;
+298    }
+299
+300    .stage-caption h2 {
+301      font-size: clamp(46px, 7.6vw, 118px);
+302      line-height: 0.86;
+303      letter-spacing: -0.075em;
+304      text-transform: uppercase;
+305      font-weight: 950;
+306      max-width: 890px;
+307    }
+308
+309    .stage-caption p {
+310      max-width: 360px;
+311      color: rgba(255, 255, 255, 0.82);
+312      font-weight: 700;
+313      line-height: 1.35;
+314      margin-bottom: 18px;
+315    }
+316
+317    .floating-card {
+318      position: absolute;
+319      top: 34px;
+320      right: 34px;
+321      width: min(360px, calc(100% - 68px));
+322      padding: 22px;
+323      border-radius: 26px;
+324      background: rgba(255, 255, 255, 0.9);
+325      color: var(--black);
+326      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+327    }
+328
+329    .floating-card .label {
+330      color: var(--muted);
+331      font-size: 12px;
+332      text-transform: uppercase;
+333      letter-spacing: 0.1em;
+334      font-weight: 900;
+335      margin-bottom: 12px;
+336    }
+337
+338    .floating-card strong {
+339      display: block;
+340      font-size: 38px;
+341      line-height: 0.9;
+342      letter-spacing: -0.07em;
+343      margin-bottom: 12px;
+344    }
+345
+346    .floating-card p {
+347      color: #4d4d4d;
+348      font-weight: 700;
+349      line-height: 1.35;
+350      font-size: 14px;
+351    }
+352
+353    .ticker {
+354      padding: 18px 0;
+355      overflow: hidden;
+356      background: var(--black);
+357      color: var(--white);
+358      margin-top: 22px;
+359    }
+360
+361    .ticker-track {
+362      display: flex;
+363      width: max-content;
+364      gap: 34px;
+365      animation: ticker 26s linear infinite;
+366    }
+367
+368    .ticker span {
+369      font-size: clamp(34px, 5vw, 72px);
+370      line-height: 1;
+371      font-weight: 950;
+372      letter-spacing: -0.08em;
+373      text-transform: uppercase;
+374      white-space: nowrap;
+375    }
+376
+377    .ticker i {
+378      color: var(--accent);
+379      font-style: normal;
+380    }
+381
+382    @keyframes ticker {
+383      to {
+384        transform: translateX(-50%);
+385      }
+386    }
+387
+388    section {
+389      padding: 92px 0;
+390    }
+391
+392    .section-head {
+393      display: flex;
+394      align-items: end;
+395      justify-content: space-between;
+396      gap: 30px;
+397      margin-bottom: 34px;
+398    }
+399
+400    .eyebrow {
+401      font-weight: 950;
+402      letter-spacing: 0.12em;
+403      color: var(--muted);
+404      text-transform: uppercase;
+405      font-size: 13px;
+406      margin-bottom: 12px;
+407    }
+408
+409    .section-title {
+410      font-size: clamp(44px, 7vw, 98px);
+411      line-height: 0.9;
+412      letter-spacing: -0.08em;
+413      text-transform: uppercase;
+414      font-weight: 950;
+415      max-width: 920px;
+416    }
+417
+418    .section-note {
+419      max-width: 410px;
+420      color: #3d3d3d;
+421      line-height: 1.45;
+422      font-size: 17px;
+423      font-weight: 700;
+424      letter-spacing: -0.03em;
+425    }
+426
+427    .stats {
+428      display: grid;
+429      grid-template-columns: repeat(4, 1fr);
+430      gap: 14px;
+431    }
+432
+433    .stat {
+434      background: var(--light);
+435      border-radius: 28px;
+436      padding: 30px;
+437      min-height: 210px;
+438      display: flex;
+439      flex-direction: column;
+440      justify-content: space-between;
+441      transition: transform 0.2s ease, background 0.2s ease;
+442    }
+443
+444    .stat:hover {
+445      transform: translateY(-5px);
+446      background: #eeeeee;
+447    }
+448
+449    .stat .num {
+450      font-size: clamp(44px, 5vw, 76px);
+451      line-height: 0.9;
+452      letter-spacing: -0.08em;
+453      font-weight: 950;
+454    }
+455
+456    .stat .text {
+457      color: #333;
+458      font-weight: 800;
+459      line-height: 1.25;
+460      letter-spacing: -0.03em;
+461    }
+462
+463    .work-grid {
+464      display: grid;
+465      grid-template-columns: repeat(12, 1fr);
+466      gap: 18px;
+467    }
+468
+469    .case-card {
+470      position: relative;
+471      overflow: hidden;
+472      border-radius: 34px;
+473      min-height: 520px;
+474      background: var(--light);
+475      color: var(--white);
+476      isolation: isolate;
+477      cursor: pointer;
+478    }
+479
+480    .case-card.large {
+481      grid-column: span 7;
+482    }
+483
+484    .case-card.small {
+485      grid-column: span 5;
+486    }
+487
+488    .case-card:nth-child(3) {
+489      grid-column: span 5;
+490    }
+491
+492    .case-card:nth-child(4) {
+493      grid-column: span 7;
+494    }
+495
+496    .case-bg {
+497      position: absolute;
+498      inset: 0;
+499      background-size: cover;
+500      background-position: center;
+501      transform: scale(1.02);
+502      transition: transform 0.55s ease;
+503      z-index: -2;
+504    }
+505
+506    .case-card::after {
+507      content: "";
+508      position: absolute;
+509      inset: 0;
+510      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.12) 58%, rgba(0, 0, 0, 0.03));
+511      z-index: -1;
+512    }
+513
+514    .case-card:hover .case-bg {
+515      transform: scale(1.08);
+516    }
+517
+518    .case-content {
+519      height: 100%;
+520      padding: 32px;
+521      display: flex;
+522      flex-direction: column;
+523      justify-content: space-between;
+524    }
+525
+526    .case-top {
+527      display: flex;
+528      justify-content: space-between;
+529      gap: 14px;
+530      align-items: start;
+531    }
+532
+533    .tag {
+534      display: inline-flex;
+535      align-items: center;
+536      gap: 8px;
+537      padding: 10px 13px;
+538      border-radius: 999px;
+539      background: rgba(255, 255, 255, 0.9);
+540      color: var(--black);
+541      font-weight: 950;
+542      font-size: 12px;
+543      letter-spacing: -0.02em;
+544    }
+545
+546    .case-icon {
+547      width: 48px;
+548      height: 48px;
+549      border-radius: 50%;
+550      background: var(--white);
+551      color: var(--black);
+552      display: grid;
+553      place-items: center;
+554      font-size: 20px;
+555      transform: rotate(-35deg);
+556      transition: transform 0.25s ease;
+557    }
+558
+559    .case-card:hover .case-icon {
+560      transform: rotate(0deg);
+561    }
+562
+563    .case-content h3 {
+564      font-size: clamp(36px, 4vw, 70px);
+565      line-height: 0.92;
+566      letter-spacing: -0.075em;
+567      text-transform: uppercase;
+568      font-weight: 950;
+569      margin-bottom: 14px;
+570      max-width: 680px;
+571    }
+572
+573    .case-content p {
+574      max-width: 520px;
+575      color: rgba(255, 255, 255, 0.82);
+576      font-weight: 700;
+577      line-height: 1.4;
+578      letter-spacing: -0.03em;
+579    }
+580
+581    .services {
+582      background: var(--cream);
+583    }
+584
+585    .service-list {
+586      border-top: 1px solid rgba(0, 0, 0, 0.14);
+587    }
+588
+589    .service-row {
+590      display: grid;
+591      grid-template-columns: 120px 1fr 410px 70px;
+592      align-items: center;
+593      gap: 20px;
+594      padding: 28px 0;
+595      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+596      cursor: pointer;
+597    }
+598
+599    .service-row .index {
+600      color: var(--muted);
+601      font-weight: 950;
+602      font-size: 14px;
+603      letter-spacing: 0.08em;
+604    }
+605
+606    .service-row h3 {
+607      font-size: clamp(34px, 4vw, 64px);
+608      line-height: 0.92;
+609      letter-spacing: -0.075em;
+610      text-transform: uppercase;
+611      font-weight: 950;
+612    }
+613
+614    .service-row p {
+615      color: #424242;
+616      font-weight: 700;
+617      line-height: 1.42;
+618      letter-spacing: -0.03em;
+619    }
+620
+621    .service-row .arrow {
+622      width: 58px;
+623      height: 58px;
+624      border-radius: 50%;
+625      background: var(--black);
+626      color: var(--white);
+627      display: grid;
+628      place-items: center;
+629      justify-self: end;
+630      transform: rotate(-35deg);
+631      transition: transform 0.25s ease;
+632    }
+633
+634    .service-row:hover .arrow {
+635      transform: rotate(0deg);
+636    }
+637
+638    .profile {
+639      display: grid;
+640      grid-template-columns: 0.9fr 1.1fr;
+641      gap: 22px;
+642      align-items: stretch;
+643    }
+644
+645    .profile-photo {
+646      min-height: 720px;
+647      border-radius: 40px;
+648      overflow: hidden;
+649      background:
+650        linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)),
+651        url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85") center/cover;
+652    }
+653
+654    .profile-content {
+655      background: var(--black);
+656      color: var(--white);
+657      border-radius: 40px;
+658      padding: clamp(30px, 5vw, 64px);
+659      display: flex;
+660      flex-direction: column;
+661      justify-content: space-between;
+662      gap: 50px;
+663    }
+664
+665    .profile-content h2 {
+666      font-size: clamp(48px, 7vw, 104px);
+667      line-height: 0.88;
+668      letter-spacing: -0.08em;
+669      text-transform: uppercase;
+670      font-weight: 950;
+671    }
+672
+673    .profile-content p {
+674      color: rgba(255, 255, 255, 0.78);
+675      max-width: 660px;
+676      font-size: 19px;
+677      line-height: 1.4;
+678      font-weight: 700;
+679      letter-spacing: -0.04em;
+680    }
+681
+682    .credential-grid {
+683      display: grid;
+684      grid-template-columns: repeat(2, 1fr);
+685      gap: 12px;
+686    }
+687
+688    .credential {
+689      border: 1px solid rgba(255, 255, 255, 0.16);
+690      border-radius: 24px;
+691      padding: 22px;
+692      min-height: 150px;
+693      display: flex;
+694      flex-direction: column;
+695      justify-content: space-between;
+696    }
+697
+698    .credential i {
+699      font-size: 25px;
+700    }
+701
+702    .credential strong {
+703      display: block;
+704      font-size: 22px;
+705      line-height: 1;
+706      letter-spacing: -0.06em;
+707      text-transform: uppercase;
+708    }
+709
+710    .quote-wrap {
+711      background: var(--light);
+712      border-radius: 44px;
+713      padding: clamp(30px, 6vw, 74px);
+714      display: grid;
+715      grid-template-columns: 1.2fr 0.8fr;
+716      gap: 50px;
+717      align-items: end;
+718    }
+719
+720    .quote {
+721      font-size: clamp(38px, 6vw, 92px);
+722      line-height: 0.98;
+723      letter-spacing: -0.075em;
+724      font-weight: 950;
+725      text-transform: uppercase;
+726    }
+727
+728    .quote-info {
+729      display: grid;
+730      gap: 18px;
+731    }
+732
+733    .quote-info p {
+734      color: #333;
+735      font-size: 19px;
+736      line-height: 1.42;
+737      font-weight: 700;
+738      letter-spacing: -0.04em;
+739    }
+740
+741    .client {
+742      display: flex;
+743      align-items: center;
+744      gap: 14px;
+745      padding-top: 8px;
+746    }
+747
+748    .avatar {
+749      width: 58px;
+750      height: 58px;
+751      border-radius: 50%;
+752      background: var(--black);
+753      color: var(--white);
+754      display: grid;
+755      place-items: center;
+756      font-weight: 950;
+757    }
+758
+759    .client strong {
+760      display: block;
+761      font-weight: 950;
+762      letter-spacing: -0.04em;
+763    }
+764
+765    .client span {
+766      display: block;
+767      color: var(--muted);
+768      font-weight: 800;
+769      font-size: 14px;
+770      margin-top: 3px;
+771    }
+772
+773    .contact {
+774      background: var(--black);
+775      color: var(--white);
+776      padding-bottom: 36px;
+777    }
+778
+779    .contact-grid {
+780      display: grid;
+781      grid-template-columns: 1fr 0.82fr;
+782      gap: 24px;
+783      align-items: start;
+784    }
+785
+786    .contact-title {
+787      font-size: clamp(58px, 10vw, 158px);
+788      line-height: 0.82;
+789      letter-spacing: -0.095em;
+790      text-transform: uppercase;
+791      font-weight: 950;
+792      margin-bottom: 28px;
+793    }
+794
+795    .contact-copy {
+796      max-width: 620px;
+797      color: rgba(255, 255, 255, 0.72);
+798      font-size: 20px;
+799      line-height: 1.4;
+800      font-weight: 700;
+801      letter-spacing: -0.04em;
+802      margin-bottom: 30px;
+803    }
+804
+805    .contact-methods {
+806      display: flex;
+807      flex-wrap: wrap;
+808      gap: 10px;
+809    }
+810
+811    .contact-method {
+812      border: 1px solid rgba(255, 255, 255, 0.16);
+813      border-radius: 999px;
+814      padding: 14px 18px;
+815      display: inline-flex;
+816      align-items: center;
+817      gap: 10px;
+818      font-weight: 900;
+819      color: rgba(255, 255, 255, 0.86);
+820    }
+821
+822    .form-card {
+823      background: var(--white);
+824      color: var(--black);
+825      border-radius: 36px;
+826      padding: clamp(24px, 4vw, 42px);
+827    }
+828
+829    .form-card h3 {
+830      font-size: clamp(32px, 4vw, 54px);
+831      line-height: 0.92;
+832      letter-spacing: -0.075em;
+833      text-transform: uppercase;
+834      font-weight: 950;
+835      margin-bottom: 24px;
+836    }
+837
+838    .field {
+839      margin-bottom: 14px;
+840    }
+841
+842    .field label {
+843      display: block;
+844      color: #555;
+845      font-weight: 900;
+846      font-size: 12px;
+847      letter-spacing: 0.08em;
+848      text-transform: uppercase;
+849      margin-bottom: 8px;
+850    }
+851
+852    .field input,
+853    .field textarea {
+854      width: 100%;
+855      border: 1px solid var(--line);
+856      background: #f7f7f7;
+857      border-radius: 18px;
+858      padding: 17px 18px;
+859      outline: none;
+860      font-weight: 800;
+861      letter-spacing: -0.03em;
+862      transition: border-color 0.2s ease, background 0.2s ease;
+863    }
+864
+865    .field textarea {
+866      resize: vertical;
+867      min-height: 132px;
+868    }
+869
+870    .field input:focus,
+871    .field textarea:focus {
+872      border-color: var(--black);
+873      background: var(--white);
+874    }
+875
+876    .submit {
+877      width: 100%;
+878      margin-top: 8px;
+879      padding: 18px 22px;
+880      font-size: 16px;
+881    }
+882
+883    .footer {
+884      border-top: 1px solid rgba(255, 255, 255, 0.12);
+885      margin-top: 70px;
+886      padding-top: 24px;
+887      display: flex;
+888      justify-content: space-between;
+889      gap: 20px;
+890      color: rgba(255, 255, 255, 0.62);
+891      font-weight: 800;
+892      font-size: 14px;
+893    }
+894
+895    .reveal {
+896      opacity: 0;
+897      transform: translateY(24px);
+898      transition: opacity 0.6s ease, transform 0.6s ease;
+899    }
+900
+901    .reveal.visible {
+902      opacity: 1;
+903      transform: translateY(0);
+904    }
+905
+906    @media (max-width: 1100px) {
+907      .nav-links {
+908        display: none;
+909      }
+910
+911      .menu-btn {
+912        display: grid;
+913      }
+914
+915      .stage-caption {
+916        grid-template-columns: 1fr;
+917      }
+918
+919      .floating-card {
+920        position: relative;
+921        top: auto;
+922        right: auto;
+923        margin: 22px;
+924      }
+925
+926      .stats {
+927        grid-template-columns: repeat(2, 1fr);
+928      }
+929
+930      .case-card.large,
+931      .case-card.small,
+932      .case-card:nth-child(3),
+933      .case-card:nth-child(4) {
+934        grid-column: span 12;
+935      }
+936
+937      .service-row {
+938        grid-template-columns: 70px 1fr 58px;
+939      }
+940
+941      .service-row p {
+942        grid-column: 2 / 4;
+943      }
+944
+945      .profile,
+946      .quote-wrap,
+947      .contact-grid {
+948        grid-template-columns: 1fr;
+949      }
+950
+951      .profile-photo {
+952        min-height: 540px;
+953      }
+954    }
+955
+956    @media (max-width: 720px) {
+957      .container {
+958        width: min(100% - 24px, 1440px);
+959      }
+960
+961      .nav {
+962        height: 66px;
+963      }
+964
+965      .brand {
+966        font-size: 20px;
+967      }
+968
+969      .brand-mark {
+970        width: 40px;
+971        height: 40px;
+972      }
+973
+974      .nav-actions .pill {
+975        display: none;
+976      }
+977
+978      .hero {
+979        padding-top: 30px;
+980      }
+981
+982      .hero-title {
+983        font-size: clamp(54px, 17vw, 96px);
+984      }
+985
+986      .hero-stage {
+987        min-height: 620px;
+988        border-radius: 30px;
+989      }
+990
+991      .stage-caption h2 {
+992        font-size: clamp(42px, 14vw, 78px);
+993      }
+994
+995      .stage-caption p {
+996        font-size: 15px;
+997      }
+998
+999      .floating-card {
+1000        width: auto;
+1001        margin: 14px;
+1002        padding: 18px;
+1003        border-radius: 22px;
+1004      }
+1005
+1006      .floating-card strong {
+1007        font-size: 32px;
+1008      }
+1009
+1010      section {
+1011        padding: 64px 0;
+1012      }
+1013
+1014      .section-head {
+1015        align-items: start;
+1016        flex-direction: column;
+1017      }
+1018
+1019      .stats {
+1020        grid-template-columns: 1fr;
+1021      }
+1022
+1023      .stat {
+1024        min-height: 170px;
+1025      }
+1026
+1027      .case-card {
+1028        min-height: 480px;
+1029        border-radius: 28px;
+1030      }
+1031
+1032      .case-content {
+1033        padding: 22px;
+1034      }
+1035
+1036      .service-row {
+1037        grid-template-columns: 1fr 52px;
+1038        gap: 12px;
+1039        padding: 24px 0;
+1040      }
+1041
+1042      .service-row .index {
+1043        grid-column: 1 / 3;
+1044      }
+1045
+1046      .service-row h3 {
+1047        font-size: 40px;
+1048      }
+1049
+1050      .service-row p {
+1051        grid-column: 1 / 3;
+1052      }
+1053
+1054      .service-row .arrow {
+1055        width: 52px;
+1056        height: 52px;
+1057        grid-column: 2;
+1058        grid-row: 2;
+1059      }
+1060
+1061      .profile-photo {
+1062        min-height: 440px;
+1063        border-radius: 30px;
+1064      }
+1065
+1066      .profile-content {
+1067        border-radius: 30px;
+1068      }
+1069
+1070      .credential-grid {
+1071        grid-template-columns: 1fr;
+1072      }
+1073
+1074      .quote-wrap {
+1075        border-radius: 30px;
+1076        gap: 28px;
+1077      }
+1078
+1079      .contact-methods {
+1080        flex-direction: column;
+1081        align-items: stretch;
+1082      }
+1083
+1084      .contact-method {
+1085        justify-content: center;
+1086      }
+1087
+1088      .form-card {
+1089        border-radius: 28px;
+1090      }
+1091
+1092      .footer {
+1093        flex-direction: column;
+1094      }
+1095    }
+1096  </style>
+1097</head>
+1098<body>
+1099  <header class="topbar">
+1100    <div class="container nav">
+1101      <a href="#" class="brand" aria-label="Tex Advocate home">
+1102        <span class="brand-mark">TA</span>
+1103        <span>Tex Advocate</span>
+1104      </a>
+1105
+1106      <nav class="nav-links" aria-label="Primary navigation">
+1107        <a href="#work">Cases</a>
+1108        <a href="#services">Practice</a>
+1109        <a href="#profile">Profile</a>
+1110        <a href="#contact">Contact</a>
+1111      </nav>
+1112
+1113      <div class="nav-actions">
+1114        <a class="pill pill-dark" href="#contact">Book consult</a>
+1115        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+1116          <i class="bi bi-list"></i>
+1117        </button>
+1118      </div>
+1119    </div>
+1120
+1121    <div class="mobile-panel" id="mobilePanel">
+1122      <a href="#work">Cases</a>
+1123      <a href="#services">Practice</a>
+1124      <a href="#profile">Profile</a>
+1125      <a href="#contact">Contact</a>
+1126    </div>
+1127  </header>
+1128
+1129  <main>
+1130    <section class="hero">
+1131      <div class="container">
+1132        <div class="hero-kicker reveal"><span></span> Independent Advocate Portfolio</div>
+1133        <h1 class="hero-title reveal">Move The <span class="tight">Case</span> Forward</h1>
+1134        <p class="hero-copy reveal">
+1135          Strategic legal advocacy for founders, families, and fast-moving businesses — built with precision, speed, and relentless preparation.
+1136        </p>
+1137        <div class="hero-ctas reveal">
+1138          <a href="#work" class="pill pill-dark">View portfolio <i class="bi bi-arrow-right"></i></a>
+1139          <a href="#contact" class="pill" style="background:#eeeeee;color:#111;">Start a matter</a>
+1140        </div>
+1141
+1142        <div class="hero-stage reveal">
+1143          <div class="floating-card">
+1144            <div class="label">Current focus</div>
+1145            <strong>High-stakes civil advocacy</strong>
+1146            <p>Contracts, property, employment, mediation support, and courtroom-ready case strategy.</p>
+1147          </div>
+1148
+1149          <div class="stage-caption">
+1150            <div>
+1151              <h2>Prepared to perform.</h2>
+1152            </div>
+1153            <div>
+1154              <p>Every brief, negotiation, and appearance is engineered to create leverage before the first word is spoken.</p>
+1155              <a href="#services" class="pill pill-light">Explore practice</a>
+1156            </div>
+1157          </div>
+1158        </div>
+1159      </div>
+1160
+1161      <div class="ticker" aria-hidden="true">
+1162        <div class="ticker-track">
+1163          <span>Strategy <i>•</i> Litigation <i>•</i> Negotiation <i>•</i> Drafting <i>•</i> Advocacy <i>•</i></span>
+1164          <span>Strategy <i>•</i> Litigation <i>•</i> Negotiation <i>•</i> Drafting <i>•</i> Advocacy <i>•</i></span>
+1165        </div>
+1166      </div>
+1167    </section>
+1168
+1169    <section class="container reveal">
+1170      <div class="section-head">
+1171        <div>
+1172          <div class="eyebrow">Performance record</div>
+1173          <h2 class="section-title">Built for pressure.</h2>
+1174        </div>
+1175        <p class="section-note">
+1176          A portfolio shaped by disciplined research, clear arguments, and client-first execution across complex legal matters.
+1177        </p>
+1178      </div>
+1179
+1180      <div class="stats">
+1181        <article class="stat">
+1182          <div class="num">94%</div>
+1183          <div class="text">Matters resolved before full trial through smart negotiation and settlement design.</div>
+1184        </article>
+1185        <article class="stat">
+1186          <div class="num">12+</div>
+1187          <div class="text">Years of combined courtroom, drafting, advisory, and dispute-resolution experience.</div>
+1188        </article>
+1189        <article class="stat">
+1190          <div class="num">180</div>
+1191          <div class="text">Contracts, petitions, notices, replies, and legal opinions prepared with precision.</div>
+1192        </article>
+1193        <article class="stat">
+1194          <div class="num">4.9</div>
+1195          <div class="text">Average client satisfaction score for communication, clarity, and outcome focus.</div>
+1196        </article>
+1197      </div>
+1198    </section>
+1199
+1200    <section id="work" class="container">
+1201      <div class="section-head reveal">
+1202        <div>
+1203          <div class="eyebrow">Selected matters</div>
+1204          <h2 class="section-title">Case portfolio.</h2>
+1205        </div>
+1206        <p class="section-note">
+1207          Representative work presented with confidentiality. Details are adapted to protect client identity and privileged strategy.
+1208        </p>
+1209      </div>
+1210
+1211      <div class="work-grid">
+1212        <article class="case-card large reveal">
+1213          <div class="case-bg" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=85');"></div>
+1214          <div class="case-content">
+1215            <div class="case-top">
+1216              <span class="tag"><i class="bi bi-briefcase-fill"></i> Commercial dispute</span>
+1217              <span class="case-icon"><i class="bi bi-arrow-right"></i></span>
+1218            </div>
+1219            <div>
+1220              <h3>Recovered unpaid business dues.</h3>
+1221              <p>Built a documentation trail, issued strategic notices, and negotiated a structured settlement without escalating client costs.</p>
+1222            </div>
+1223          </div>
+1224        </article>
+1225
+1226        <article class="case-card small reveal">
+1227          <div class="case-bg" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85');"></div>
+1228          <div class="case-content">
+1229            <div class="case-top">
+1230              <span class="tag"><i class="bi bi-house-fill"></i> Property</span>
+1231              <span class="case-icon"><i class="bi bi-arrow-right"></i></span>
+1232            </div>
+1233            <div>
+1234              <h3>Protected land rights.</h3>
+1235              <p>Reviewed title history, challenged defective claims, and prepared a litigation-ready property strategy.</p>
+1236            </div>
+1237          </div>
+1238        </article>
+1239
+1240        <article class="case-card small reveal">
+1241          <div class="case-bg" style="background-image:url('https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1000&q=85');"></div>
+1242          <div class="case-content">
+1243            <div class="case-top">
+1244              <span class="tag"><i class="bi bi-people-fill"></i> Employment</span>
+1245              <span class="case-icon"><i class="bi bi-arrow-right"></i></span>
+1246            </div>
+1247            <div>
+1248              <h3>Resolved workplace conflict.</h3>
+1249              <p>Designed a fair exit framework, drafted settlement language, and reduced exposure for both parties.</p>
+1250            </div>
+1251          </div>
+1252        </article>
+1253
+1254        <article class="case-card large reveal">
+1255          <div class="case-bg" style="background-image:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=85');"></div>
+1256          <div class="case-content">
+1257            <div class="case-top">
+1258              <span class="tag"><i class="bi bi-file-earmark-text-fill"></i> Contract advisory</span>
+1259              <span class="case-icon"><i class="bi bi-arrow-right"></i></span>
+1260            </div>
+1261            <div>
+1262              <h3>Rebuilt founder agreements.</h3>
+1263              <p>Audited risk, clarified obligations, and drafted stronger commercial terms for a scaling technology venture.</p>
+1264            </div>
+1265          </div>
+1266        </article>
+1267      </div>
+1268    </section>
+1269
+1270    <section id="services" class="services">
+1271      <div class="container">
+1272        <div class="section-head reveal">
+1273          <div>
+1274            <div class="eyebrow">Practice areas</div>
+1275            <h2 class="section-title">Legal work with momentum.</h2>
+1276          </div>
+1277          <p class="section-note">
+1278            Services designed to help clients act quickly, understand their options, and make confident legal decisions.
+1279          </p>
+1280        </div>
+1281
+1282        <div class="service-list">
+1283          <article class="service-row reveal">
+1284            <span class="index">01</span>
+1285            <h3>Litigation strategy</h3>
+1286            <p>Case assessment, pleadings, written submissions, evidence mapping, and hearing preparation.</p>
+1287            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+1288          </article>
+1289          <article class="service-row reveal">
+1290            <span class="index">02</span>
+1291            <h3>Contract drafting</h3>
+1292            <p>Commercial agreements, notices, settlement terms, policy documents, and risk-focused reviews.</p>
+1293            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+1294          </article>
+1295          <article class="service-row reveal">
+1296            <span class="index">03</span>
+1297            <h3>Negotiation support</h3>
+1298            <p>Leverage planning, mediation briefs, communication scripts, and structured settlement pathways.</p>
+1299            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+1300          </article>
+1301          <article class="service-row reveal">
+1302            <span class="index">04</span>
+1303            <h3>Legal advisory</h3>
+1304            <p>Practical opinions for business owners, families, professionals, and organizations facing legal risk.</p>
+1305            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+1306          </article>
+1307        </div>
+1308      </div>
+1309    </section>
+1310
+1311    <section id="profile" class="container">
+1312      <div class="profile">
+1313        <div class="profile-photo reveal" aria-label="Advocate profile image"></div>
+1314
+1315        <div class="profile-content reveal">
+1316          <div>
+1317            <div class="eyebrow" style="color:rgba(255,255,255,.52);">About the advocate</div>
+1318            <h2>Calm mind. Sharp argument.</h2>
+1319          </div>
+1320
+1321          <p>
+1322            Tex Advocate is a modern legal portfolio for an advocate focused on clear strategy, strong written work, and persuasive representation. The practice blends courtroom discipline with business-minded advice — so clients can move with confidence, not confusion.
+1323          </p>
+1324
+1325          <div class="credential-grid">
+1326            <div class="credential">
+1327              <i class="bi bi-award"></i>
+1328              <strong>Bar enrolled advocate</strong>
+1329            </div>
+1330            <div class="credential">
+1331              <i class="bi bi-journal-check"></i>
+1332              <strong>Research-led preparation</strong>
+1333            </div>
+1334            <div class="credential">
+1335              <i class="bi bi-chat-square-text"></i>
+1336              <strong>Plain-language guidance</strong>
+1337            </div>
+1338            <div class="credential">
+1339              <i class="bi bi-shield-check"></i>
+1340              <strong>Confidential client care</strong>
+1341            </div>
+1342          </div>
+1343        </div>
+1344      </div>
+1345    </section>
+1346
+1347    <section class="container">
+1348      <div class="quote-wrap reveal">
+1349        <div class="quote">“The difference was preparation. Every document, every call, every hearing had a plan.”</div>
+1350        <div class="quote-info">
+1351          <p>
+1352            Clients choose Tex Advocate for focused communication, clean drafting, and a strategy-first approach that turns legal complexity into direct action.
+1353          </p>
+1354          <div class="client">
+1355            <div class="avatar">RK</div>
+1356            <div>
+1357              <strong>Rahul K.</strong>
+1358              <span>Business client, settlement matter</span>
+1359            </div>
+1360          </div>
+1361        </div>
+1362      </div>
+1363    </section>
+1364
+1365    <section id="contact" class="contact">
+1366      <div class="container">
+1367        <div class="contact-grid">
+1368          <div class="reveal">
+1369            <div class="eyebrow" style="color:rgba(255,255,255,.52);">Start here</div>
+1370            <h2 class="contact-title">Ready when you are.</h2>
+1371            <p class="contact-copy">
+1372              Share the essentials of your matter. You will receive a clear next-step response for consultation, document review, or case planning.
+1373            </p>
+1374            <div class="contact-methods">
+1375              <a class="contact-method" href="tel:+919876543210"><i class="bi bi-telephone-fill"></i> +91 98765 43210</a>
+1376              <a class="contact-method" href="mailto:hello@texadvocate.com"><i class="bi bi-envelope-fill"></i> hello@texadvocate.com</a>
+1377              <span class="contact-method"><i class="bi bi-geo-alt-fill"></i> Available online & in chambers</span>
+1378            </div>
+1379          </div>
+1380
+1381          <form class="form-card reveal" id="contactForm">
+1382            <h3>Request consultation</h3>
+1383            <div class="field">
+1384              <label for="name">Full name</label>
+1385              <input id="name" type="text" placeholder="Your name" required />
+1386            </div>
+1387            <div class="field">
+1388              <label for="email">Email address</label>
+1389              <input id="email" type="email" placeholder="you@example.com" required />
+1390            </div>
+1391            <div class="field">
+1392              <label for="matter">Matter type</label>
+1393              <input id="matter" type="text" placeholder="Contract, property, civil dispute..." required />
+1394            </div>
+1395            <div class="field">
+1396              <label for="message">Brief summary</label>
+1397              <textarea id="message" placeholder="Tell us what happened and what outcome you need." required></textarea>
+1398            </div>
+1399            <button class="pill pill-dark submit" type="submit">Send request <i class="bi bi-arrow-right"></i></button>
+1400          </form>
+1401        </div>
+1402
+1403        <footer class="footer">
+1404          <span>© 2025 Tex Advocate. All rights reserved.</span>
+1405          <span>Portfolio website concept for legal professionals.</span>
+1406        </footer>
+1407      </div>
+1408    </section>
+1409  </main>
+1410
+1411  <script>
+1412    const menuBtn = document.getElementById("menuBtn");
+1413    const mobilePanel = document.getElementById("mobilePanel");
+1414
+1415    menuBtn.addEventListener("click", () => {
+1416      mobilePanel.classList.toggle("active");
+1417      const icon = menuBtn.querySelector("i");
+1418      icon.className = mobilePanel.classList.contains("active") ? "bi bi-x-lg" : "bi bi-list";
+1419    });
+1420
+1421    mobilePanel.querySelectorAll("a").forEach((link) => {
+1422      link.addEventListener("click", () => {
+1423        mobilePanel.classList.remove("active");
+1424        menuBtn.querySelector("i").className = "bi bi-list";
+1425      });
+1426    });
+1427
+1428    const observer = new IntersectionObserver(
+1429      (entries) => {
+1430        entries.forEach((entry) => {
+1431          if (entry.isIntersecting) {
+1432            entry.target.classList.add("visible");
+1433          }
+1434        });
+1435      },
+1436      { threshold: 0.12 }
+1437    );
+1438
+1439    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+1440
+1441    document.getElementById("contactForm").addEventListener("submit", (e) => {
+1442      e.preventDefault();
+1443      const button = e.currentTarget.querySelector("button");
+1444      const original = button.innerHTML;
+1445      button.innerHTML = 'Request sent <i class="bi bi-check-lg"></i>';
+1446      button.style.background = "#157347";
+1447      setTimeout(() => {
+1448        button.innerHTML = original;
+1449        button.style.background = "";
+1450        e.currentTarget.reset();
+1451      }, 2200);
+1452    });
+1453  </script>
+1454</body>
+1455</html>
